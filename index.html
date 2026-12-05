@@ -1,26 +1,66 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>ASR Computing</title>
-<meta name="google-site-verification" content="fSx0pX97Z5Lyu-1TxM8ZQMY2RFsiYiZ0YDx8m0oK4j8" />
-    <title>Navigation Example</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="google-site-verification" content="fSx0pX97Z5Lyu-1TxM8ZQMY2RFsiYiZ0YDx8m0oK4j8" />
+    <title>ASR Computing</title>
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+            background-color: #111315;
+        }
+
         nav {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            width: 100%;
+            box-sizing: border-box;
             background: linear-gradient(
                 to right,
+                /*
+                #a84cb8 0%,
+                #7b68c8 35%,
+                #5b85d9 70%,
+                #4fc3e8 100%
+                */
                 #3b1d6b 0%,
                 #4a2f8f 35%,
                 #4f67d6 70%,
                 #67b3ff 100% 
             );
-            padding: 10px;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+        }
+
+        nav .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-weight: bold;
+            text-decoration: none;
+        }
+
+        nav .brand img {
+            height: 28px;
+            border-radius: 4px;
         }
 
         nav ul {
             list-style: none;
             display: flex;
-            gap: 20px;
+            gap: 24px;
             margin: 0;
             padding: 0;
         }
@@ -28,17 +68,73 @@
         nav a {
             color: white;
             text-decoration: none;
-            font-family: Arial, sans-serif;
+            font-weight: 500;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
         }
 
         nav a:hover {
-            color: #45c3fd;
+            color: #111315;
+        }
+
+        .hero {
+            min-height: calc(100vh - 56px);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            box-sizing: border-box;
+
+            background-image: 
+                linear-gradient(to bottom, rgba(17, 19, 21, 0.45), rgba(17, 19, 21, 0.9)),
+                url("images/background.png");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-bottom {
+            padding: 0 32px 44px 32px;
+        }
+
+        .hero-bottom h1 {
+            margin: 0;
+            font-size: clamp(2.8rem, 8vw, 6.5rem);
+            font-weight: 800;
+            letter-spacing: 0.04em;
+            line-height: 0.95;
+            text-transform: uppercase;
+        }
+
+        .scroll-cue {
+            display: inline-block;
+            margin-top: 14px;
+            color: #67b3ff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .scroll-cue:hover {
+            text-decoration: underline;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 64px 32px;
+        }
+
+        main a {
+            color: #4fc3e8;
         }
     </style>
-
 </head>
 <body>
     <nav>
+        <a href="/" class="brand">
+            <img src="images/boot2.png" alt="ASR Logo">
+            <span>ASR Computing</span>
+        </a>
         <ul>
             <li><a href="/">Home</a></li>
             <li><a href="/about">About</a></li>
@@ -47,20 +143,17 @@
             <li><a href="/other_projects">Other Projects</a></li>
         </ul>
     </nav>
-<h1>ASR Computing</h1>
-<h2>Founder: Noah Forkenbrock</h2>
-<p><a href="https://github.com/asr-forkenbrock">GitHub Profile</a></p>
-<h2>Repositories</h2>
-<ul>
-<li><a href="https://github.com/asr-forkenbrock/lzw-gif-player">lzw-gif-player</a></li>
-<li><a href="https://github.com/asr-forkenbrock/STL-Rasterizer">STL-Rasterizer</a></li>
-<li><a href="https://github.com/asr-forkenbrock/OpenGL-Flight-Simulator">OpenGL-Flight-Simulator</a></li>
-<li><a href="https://github.com/asr-forkenbrock/Data-Structures">Data-Structures</a></li>
-<li><a href="https://github.com/asr-forkenbrock/custom-cpp-interpreter">custom-cpp-interpreter</a></li>
-<li><a href="https://github.com/asr-forkenbrock/ASR-RTOS">ASR-RTOS</a></li>
-</ul>
+
+    <header class="hero">
+        <div class="hero-bottom">
+            <h1>ASR Computing</h1>
+            <a href="#content" class="scroll-cue">Scroll for systems &amp; projects &darr;</a>
+        </div>
+    </header>
+
+    <main id="content">
+        <h2>Systems &amp; Repositories</h2>
+        <p>Add your RTOS overview, project cards, and links here—visitors reach this section as soon as they scroll down.</p>
+    </main>
 </body>
 </html>
-
-
-
