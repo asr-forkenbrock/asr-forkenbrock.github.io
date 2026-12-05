@@ -4,17 +4,32 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="google-site-verification" content="fSx0pX97Z5Lyu-1TxM8ZQMY2RFsiYiZ0YDx8m0oK4j8" />
-    <title>ASR Computing</title>
+    <title>ASR Computing — Noah Forkenbrock</title>
     <style>
+        :root {
+            --indigo-mid: #3b1d6b;
+            --royal-blue: #4f67d6;
+            --cyan-accent: #67b3ff;
+            --ink-dark: #111315;
+            --ink-muted: #4b5563;
+            --surface-light: #f6f7fb;
+            --surface-white: #ffffff;
+            --border-subtle: #e2e6ef;
+            --brand-gradient: linear-gradient(105deg, #3b1d6b 0%, #4a2f8f 38%, #4f67d6 75%, #67b3ff 100%);
+            --wave-svg: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='260' viewBox='0 0 600 260'%3E%3Cg fill='none' stroke='rgba(255,255,255,0.12)' stroke-width='2'%3E%3Cpath d='M-50,260 C40,40 160,40 250,260'/%3E%3Cpath d='M-20,260 C60,70 140,70 220,260'/%3E%3Cpath d='M10,260 C80,100 120,100 190,260'/%3E%3Cpath d='M40,260 C95,130 105,130 160,260'/%3E%3Cpath d='M320,0 C410,210 520,210 620,0'/%3E%3Cpath d='M350,0 C430,180 500,180 590,0'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
         html {
             scroll-behavior: smooth;
         }
 
         body {
             margin: 0;
-            font-family: Arial, sans-serif;
-            color: white;
-            background-color: #111315;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--ink-dark);
+            background-color: var(--surface-white);
+            overflow-x: hidden;
+            line-height: 1.6;
         }
 
         nav {
@@ -23,24 +38,12 @@
             z-index: 1000;
             width: 100%;
             box-sizing: border-box;
-            background: linear-gradient(
-                to right,
-                /*
-                #a84cb8 0%,
-                #7b68c8 35%,
-                #5b85d9 70%,
-                #4fc3e8 100%
-                */
-                #3b1d6b 0%,
-                #4a2f8f 35%,
-                #4f67d6 70%,
-                #67b3ff 100% 
-            );
-            padding: 14px 24px;
+            background: var(--brand-gradient);
+            padding: 14px 32px;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+            box-shadow: 0 2px 10px rgba(17, 19, 21, 0.2);
         }
 
         nav .brand {
@@ -48,19 +51,21 @@
             align-items: center;
             gap: 10px;
             color: white;
-            font-weight: bold;
+            font-weight: 800;
+            letter-spacing: 0.03em;
             text-decoration: none;
+            white-space: nowrap;
         }
 
         nav .brand img {
-            height: 28px;
+            height: 30px;
             border-radius: 4px;
         }
 
         nav ul {
             list-style: none;
             display: flex;
-            gap: 24px;
+            gap: 26px;
             margin: 0;
             padding: 0;
         }
@@ -68,8 +73,10 @@
         nav a {
             color: white;
             text-decoration: none;
-            font-weight: 500;
-            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
         }
 
         nav a:hover {
@@ -77,39 +84,81 @@
         }
 
         .hero {
-            min-height: calc(100vh - 56px);
+            position: relative;
+            overflow: hidden;
+            min-height: calc(100vh - 58px);
             display: flex;
             flex-direction: column;
             justify-content: flex-end;
             box-sizing: border-box;
+            background-color: #111315;
+            color: white;
+        }
 
-            background-image: 
-                linear-gradient(to bottom, rgba(17, 19, 21, 0.45), rgba(17, 19, 21, 0.9)),
-                url("images/background.png");
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
+        .hero-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            z-index: 0;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(17, 19, 21, 0.35), rgba(17, 19, 21, 0.92));
+            z-index: 1;
+            pointer-events: none;
         }
 
         .hero-bottom {
-            padding: 0 32px 44px 32px;
+            position: relative;
+            z-index: 2;
+            max-width: 1140px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 32px 104px 32px;
+            box-sizing: border-box;
+        }
+
+        .hero-eyebrow {
+            display: inline-block;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.14em;
+            text-transform: uppercase;
+            color: var(--cyan-accent);
+            margin-bottom: 12px;
         }
 
         .hero-bottom h1 {
             margin: 0;
-            font-size: clamp(2.8rem, 8vw, 6.5rem);
-            font-weight: 800;
-            letter-spacing: 0.04em;
+            font-size: clamp(2.4rem, 8vw, 6.2rem);
+            font-weight: 900;
+            letter-spacing: 0.03em;
             line-height: 0.95;
             text-transform: uppercase;
         }
 
+        .hero-sub {
+            margin: 18px 0 0 0;
+            max-width: 680px;
+            font-size: 1.1rem;
+            color: #d1d5db;
+            line-height: 1.55;
+        }
+
         .scroll-cue {
             display: inline-block;
-            margin-top: 14px;
-            color: #67b3ff;
+            margin-top: 22px;
+            color: var(--cyan-accent);
             text-decoration: none;
-            font-size: 0.95rem;
+            font-weight: 700;
+            font-size: 0.9rem;
             letter-spacing: 0.08em;
             text-transform: uppercase;
         }
@@ -118,14 +167,786 @@
             text-decoration: underline;
         }
 
-        main {
-            max-width: 1100px;
+        .wave-banner {
+            background-image: var(--wave-svg), var(--brand-gradient);
+            background-repeat: repeat-x, no-repeat;
+            background-position: left bottom, center;
+            color: white;
+            padding: 68px 32px;
+        }
+
+        .wave-banner-inner {
+            max-width: 840px;
             margin: 0 auto;
+        }
+
+        .wave-banner p {
+            font-size: 1.12rem;
+            line-height: 1.65;
+            margin: 0 0 24px 0;
+        }
+
+        .banner-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .btn-outline {
+            display: inline-block;
+            padding: 10px 20px;
+            border: 1.5px solid white;
+            border-radius: 4px;
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.82rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            transition: background 0.15s, color 0.15s;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--indigo-mid);
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 18px;
+        }
+
+        .tag {
+            display: inline-block;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 4px;
+            background: #eef2ff;
+            color: #3730a3;
+            border: 1px solid #d8e0fa;
+        }
+
+        .tag-dark {
+            background: #1a1f2b;
+            color: #93c5fd;
+            border: 1px solid #2b3345;
+        }
+
+        .rtos-section {
+            background-color: #111315;
+            color: white;
+            padding: 80px 32px;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .rtos-top-grid {
+            display: grid;
+            grid-template-columns: 0.92fr 1.08fr;
+            gap: 44px;
+            align-items: start;
+            margin-bottom: 48px;
+        }
+
+        .spotlight-label {
+            display: inline-block;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            color: var(--cyan-accent);
+            margin-bottom: 8px;
+        }
+
+        .rtos-intro h2 {
+            margin: 0 0 14px 0;
+            font-size: clamp(2.4rem, 4.5vw, 3.6rem);
+            font-weight: 900;
+            line-height: 1.05;
+            color: #f3f4f6;
+        }
+
+        .rtos-intro p {
+            margin: 0 0 22px 0;
+            color: #b5bcc9;
+            font-size: 0.98rem;
+        }
+
+        .rtos-visual-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .kernel-window {
+            width: 100%;
+            background: #050608;
+            border: 1px solid #2a303d;
+            border-radius: 6px;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.75rem;
+            overflow: hidden;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+        }
+
+        .kernel-bar {
+            background: #1b1f27;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #2a303d;
+            color: #e5e7eb;
+            font-weight: 700;
+            font-size: 0.74rem;
+        }
+
+        .kernel-menubar {
+            background: #14171e;
+            padding: 5px 14px;
+            border-bottom: 1px solid #222733;
+            color: #9ca3af;
+            font-size: 0.7rem;
+            display: flex;
+            gap: 14px;
+        }
+
+        .kernel-body {
+            padding: 14px 16px;
+            color: #d4d4d8;
+            line-height: 1.42;
+            overflow-x: auto;
+        }
+
+        .kernel-ascii {
+            margin: 0 0 10px 0;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.72rem;
+            line-height: 1.15;
+            color: #e4e4e7;
+        }
+
+        .kernel-banner-line {
+            color: #f4f4f5;
+            margin-bottom: 10px;
+            white-space: nowrap;
+        }
+
+        .kernel-log {
+            margin: 0;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.73rem;
+            line-height: 1.42;
+            color: #d4d4d8;
+            white-space: pre;
+        }
+
+        .kernel-log .ts { color: #9ca3af; }
+        .kernel-log .sys { color: #93c5fd; }
+        .kernel-log .task { color: #67b3ff; }
+        .kernel-log .elf { color: #4ade80; font-weight: 700; }
+
+        .kernel-status-footer {
+            background: #14171e;
+            padding: 6px 14px;
+            border-top: 1px solid #222733;
+            color: #9ca3af;
+            font-size: 0.69rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .board-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            background: #090b0e;
+            border: 1px solid #262c3a;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .board-table th,
+        .board-table td {
+            padding: 10px 13px;
+            text-align: left;
+            border-bottom: 1px solid #1e2330;
+        }
+
+        .board-table th {
+            background: #151922;
+            color: #9ca3af;
+            font-weight: 700;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .board-table td {
+            color: #e5e7eb;
+        }
+
+        .rtos-subsystems {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+            padding-top: 36px;
+            border-top: 1px solid #222733;
+        }
+
+        .sub-card {
+            background: #151922;
+            border: 1px solid #262c3a;
+            border-radius: 6px;
+            padding: 22px;
+        }
+
+        .sub-card-tag {
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.74rem;
+            color: var(--cyan-accent);
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .sub-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.08rem;
+            color: #f3f4f6;
+        }
+
+        .sub-card ul {
+            margin: 0;
+            padding-left: 17px;
+            color: #a9b1bd;
+            font-size: 0.87rem;
+        }
+
+        .sub-card li {
+            margin-bottom: 6px;
+        }
+
+        .os-lineage {
+            background: #0d0f14;
+            color: white;
+            padding: 80px 32px;
+            border-top: 1px solid #222733;
+        }
+
+        .lineage-header {
+            max-width: 820px;
+            margin: 0 auto 44px auto;
+            text-align: center;
+        }
+
+        .lineage-header h2 {
+            margin: 0 0 14px 0;
+            font-size: clamp(2.1rem, 4vw, 3rem);
+            font-weight: 900;
+            line-height: 1.1;
+            color: #f3f4f6;
+        }
+
+        .lineage-header p {
+            margin: 0;
+            color: #9ca3af;
+            font-size: 1rem;
+        }
+
+        .lineage-grid {
+            max-width: 1180px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 16px;
+        }
+
+        .lineage-card {
+            background: #141821;
+            border: 1px solid #252b38;
+            border-radius: 6px;
+            padding: 20px 18px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lineage-card.active {
+            border-color: var(--cyan-accent);
+            background: #171d29;
+        }
+
+        .lineage-card.planned {
+            border-style: dashed;
+            border-color: #3b4459;
+            background: #11141c;
+        }
+
+        .lineage-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+        }
+
+        .lineage-ver {
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--cyan-accent);
+            text-transform: uppercase;
+        }
+
+        .status-pill {
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.66rem;
+            padding: 2px 6px;
+            border-radius: 3px;
+            text-transform: uppercase;
+            font-weight: 700;
+        }
+
+        .status-archived {
+            background: #232734;
+            color: #9ca3af;
+        }
+
+        .status-active {
+            background: rgba(103, 179, 255, 0.16);
+            color: #67b3ff;
+        }
+
+        .status-next {
+            background: rgba(192, 132, 252, 0.15);
+            color: #d8b4fe;
+        }
+
+        .lineage-card h3 {
+            margin: 0 0 6px 0;
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #f9fafb;
+        }
+
+        .lineage-hw {
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.73rem;
+            color: #a78bfa;
+            margin-bottom: 12px;
+        }
+
+        .lineage-card p {
+            margin: 0;
+            font-size: 0.85rem;
+            color: #9ca3af;
+            line-height: 1.55;
+        }
+
+        .projects-section {
+            padding: 84px 32px;
+            background-color: var(--surface-white);
+        }
+
+        .section-header-center {
+            text-align: center;
+            max-width: 760px;
+            margin: 0 auto 52px auto;
+        }
+
+        .section-header-center h2 {
+            margin: 0 0 12px 0;
+            font-size: clamp(2.2rem, 4.2vw, 3.1rem);
+            font-weight: 900;
+            line-height: 1.08;
+            letter-spacing: -0.01em;
+            color: var(--ink-dark);
+        }
+
+        .section-header-center p {
+            margin: 0;
+            color: var(--ink-muted);
+            font-size: 1.02rem;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 34px;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 24px;
+            background: var(--surface-white);
+        }
+
+        .card-media {
+            position: relative;
+            height: 160px;
+            background: #14171f;
+            border-radius: 4px;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-family: "Courier New", monospace;
+            padding: 20px;
+            box-sizing: border-box;
+            text-align: center;
+            border: 1px solid #232834;
+        }
+
+        .card-media code {
+            font-size: 0.84rem;
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .card-wave-strip {
+            height: 20px;
+            width: 88%;
+            margin: -10px auto 18px auto;
+            position: relative;
+            z-index: 2;
+            background-image: var(--wave-svg), var(--brand-gradient);
+            background-size: 240px auto, cover;
+            border-radius: 2px;
+        }
+
+        .project-card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--ink-dark);
+        }
+
+        .project-card p {
+            margin: 0 0 14px 0;
+            color: var(--ink-muted);
+            font-size: 0.94rem;
+        }
+
+        .project-bullets {
+            margin: 0 0 20px 0;
+            padding-left: 18px;
+            color: #374151;
+            font-size: 0.87rem;
+            flex-grow: 1;
+        }
+
+        .project-bullets li {
+            margin-bottom: 5px;
+        }
+
+        .btn-solid {
+            display: inline-block;
+            align-self: flex-start;
+            background: var(--brand-gradient);
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.78rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 10px 18px;
+            border-radius: 4px;
+            transition: opacity 0.15s;
+        }
+
+        .btn-solid:hover {
+            opacity: 0.9;
+        }
+
+        .about-split {
+            padding: 84px 32px;
+            background-color: var(--surface-light);
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .about-grid {
+            max-width: 1140px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.05fr 0.95fr;
+            gap: 52px;
+            align-items: start;
+        }
+
+        .about-copy h2 {
+            margin: 0 0 16px 0;
+            font-size: clamp(2rem, 3.8vw, 2.75rem);
+            font-weight: 900;
+            line-height: 1.12;
+            color: var(--ink-dark);
+        }
+
+        .about-copy p {
+            margin: 0 0 16px 0;
+            color: var(--ink-muted);
+            font-size: 0.97rem;
+        }
+
+        .origin-steps {
+            display: grid;
+            gap: 12px;
+            margin: 22px 0 24px 0;
+        }
+
+        .origin-step {
+            background: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 14px 16px;
+        }
+
+        .origin-year {
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--royal-blue);
+            text-transform: uppercase;
+            display: block;
+            margin-bottom: 3px;
+        }
+
+        .origin-step strong {
+            display: block;
+            font-size: 0.95rem;
+            color: var(--ink-dark);
+            margin-bottom: 3px;
+        }
+
+        .origin-step span {
+            font-size: 0.85rem;
+            color: var(--ink-muted);
+            line-height: 1.5;
+            display: block;
+        }
+
+        .impact-strip {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 14px;
+            margin: 20px 0 24px 0;
+        }
+
+        .impact-box {
+            display: block;
+            text-decoration: none;
+            background: var(--surface-white);
+            border: 1px solid var(--border-subtle);
+            border-radius: 6px;
+            padding: 16px;
+            transition: border-color 0.15s;
+        }
+
+        .impact-box:hover {
+            border-color: var(--royal-blue);
+        }
+
+        .impact-platform {
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--royal-blue);
+            margin-bottom: 4px;
+        }
+
+        .impact-num {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--indigo-mid);
+            line-height: 1.15;
+        }
+
+        .impact-label {
+            font-size: 0.81rem;
+            color: var(--ink-muted);
+            margin-top: 5px;
+        }
+
+        .social-links-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .about-repo-panel {
+            background: #14171f;
+            color: white;
+            padding: 28px;
+            border-radius: 6px;
+            border: 1px solid #252a36;
+        }
+
+        .about-repo-panel h3 {
+            margin: 0 0 16px 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #9ca3af;
+        }
+
+        .repo-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            gap: 10px;
+        }
+
+        .repo-list a {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 11px 14px;
+            background: #1b202b;
+            border-radius: 4px;
+            color: #f3f4f6;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid #282f3e;
+        }
+
+        .repo-list a:hover {
+            border-color: var(--cyan-accent);
+        }
+
+        .repo-name {
+            font-family: "Courier New", monospace;
+            font-weight: 700;
+        }
+
+        .repo-tools {
+            font-family: "Courier New", monospace;
+            font-size: 0.77rem;
+            color: var(--cyan-accent);
+            text-align: right;
+        }
+
+        .skills-band {
+            background-image: var(--wave-svg), var(--brand-gradient);
+            background-repeat: repeat-x, no-repeat;
+            background-position: left center, center;
+            color: white;
             padding: 64px 32px;
         }
 
-        main a {
-            color: #4fc3e8;
+        .skills-band-inner {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .skills-band h2 {
+            margin: 0 0 28px 0;
+            font-size: clamp(1.85rem, 3.2vw, 2.4rem);
+            font-weight: 900;
+            letter-spacing: 0.01em;
+        }
+
+        .skills-columns {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .skill-group {
+            background: rgba(17, 19, 21, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 6px;
+            padding: 22px 24px;
+        }
+
+        .skill-group h3 {
+            margin: 0 0 10px 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: #dbeafe;
+        }
+
+        .skill-group p {
+            margin: 0;
+            font-family: "Fira Code", "Courier New", monospace;
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: white;
+        }
+
+        footer {
+            background: #0d0f13;
+            color: #9ca3af;
+            padding: 26px 32px;
+            font-size: 0.88rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+
+        footer a {
+            color: var(--cyan-accent);
+            text-decoration: none;
+            margin-left: 18px;
+        }
+
+        @media (max-width: 1080px) {
+            .lineage-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+            .rtos-top-grid,
+            .rtos-subsystems,
+            .cards-grid,
+            .about-grid,
+            .skills-columns {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+                padding: 12px 16px;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                gap: 12px 18px;
+                font-size: 0.9rem;
+            }
+
+            .hero {
+                min-height: calc(100vh - 82px);
+            }
+
+            .hero-bottom {
+                padding: 0 16px 84px 16px;
+            }
+
+            .lineage-grid,
+            .impact-strip {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -137,23 +958,497 @@
         </a>
         <ul>
             <li><a href="/">Home</a></li>
-            <li><a href="/about">About</a></li>
-            <li><a href="/systems">Systems</a></li>
-            <li><a href="/social">Socials</a></li>
-            <li><a href="/other_projects">Other Projects</a></li>
+            <li><a href="#systems">ASR-RTOS</a></li>
+            <li><a href="#lineage">OS Lineage</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#about">About &amp; Socials</a></li>
         </ul>
     </nav>
 
     <header class="hero">
+        <video class="hero-video" autoplay muted loop playsinline poster="images/background.png">
+            <source src="images/background.webm" type="video/webm">
+            <source src="images/background_web.mp4" type="video/mp4">
+        </video>
+
         <div class="hero-bottom">
+            <span class="hero-eyebrow">Operating Systems &bull; Compilers &bull; 3D Graphics</span>
             <h1>ASR Computing</h1>
-            <a href="#content" class="scroll-cue">Scroll for systems &amp; projects &darr;</a>
+            <p class="hero-sub">
+                From breadboard logic circuits in 2016 and a first Arduino in 2017 to VGA desktop operating systems,
+                native AArch32 kernels, a multi-board Cortex-M RTOS with dynamic ELF loading, a custom C++ interpreter, and OpenGL engines.
+            </p>
+            <a href="#systems" class="scroll-cue">Explore ASR-RTOS &amp; Systems &darr;</a>
         </div>
     </header>
 
-    <main id="content">
-        <h2>Systems &amp; Repositories</h2>
-        <p>Add your RTOS overview, project cards, and links here—visitors reach this section as soon as they scroll down.</p>
-    </main>
+    <section id="intro" class="wave-banner">
+        <div class="wave-banner-inner">
+            <p>
+                <strong>ASR Computing</strong> is the engineering portfolio of <strong>Noah Forkenbrock</strong>.
+                Starting with breadboard ICs in 2016 and a first Arduino in late 2017, I founded ASR in <strong>2023</strong>
+                in my dorm at the <strong>University of Cincinnati</strong> when I set out to build my first operating system—named
+                after the initials of my three best friends who encouraged the project from day one.
+            </p>
+            <div class="banner-actions">
+                <a href="#systems" class="btn-outline">ASR-RTOS Architecture</a>
+                <a href="#lineage" class="btn-outline">ASR1.0 &rarr; ASR5 History</a>
+                <a href="#about" class="btn-outline">Origin Story &amp; Socials</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="systems" class="rtos-section">
+        <div class="container">
+            <div class="rtos-top-grid">
+                <div class="rtos-intro">
+                    <span class="spotlight-label">Active Flagship Project // Open-Source Kernel</span>
+                    <h2>ASR-RTOS</h2>
+                    <div class="skill-tags">
+                        <span class="tag tag-dark">C / C++</span>
+                        <span class="tag tag-dark">ARM Cortex-M7 / M33 / M0+</span>
+                        <span class="tag tag-dark">ELF &amp; GOT Relocation</span>
+                        <span class="tag tag-dark">73 ARM SVC Syscalls</span>
+                        <span class="tag tag-dark">Canary Page Heap</span>
+                        <span class="tag tag-dark">Fault Register Dumps</span>
+                    </div>
+                    <p>
+                        A lightweight real-time operating system for ARM Cortex-M microcontrollers that lets you
+                        compile standalone C programs against a user-space SDK (<code>sdk/</code>) and dynamically
+                        load and run <code>.elf</code> or <code>.bin</code> binaries from an SD card or RAM at runtime—with
+                        automatic <code>.got</code> relocation and <code>.bss</code> zeroing, requiring zero kernel reflashing.
+                    </p>
+                    <p>
+                        Follows the Arduino 1.5+ library specification (<code>library.properties</code> + <code>src/</code>)
+                        and PlatformIO multi-board build environments out of the box.
+                    </p>
+                    <a href="https://github.com/asr-forkenbrock/ASR-RTOS" target="_blank" class="btn-solid">View ASR-RTOS on GitHub &rarr;</a>
+                </div>
+
+                <div class="rtos-visual-stack">
+                    <div class="kernel-window">
+                        <div class="kernel-bar">
+                            <span>GTKTerm - /dev/ttyACM1 115200-8-N-1</span>
+                        </div>
+                        <div class="kernel-menubar">
+                            <span>File</span>
+                            <span>Edit</span>
+                            <span>Log</span>
+                            <span>Configuration</span>
+                            <span>Control signals</span>
+                            <span>View</span>
+                            <span>Help</span>
+                        </div>
+                        <div class="kernel-body">
+<pre class="kernel-ascii">              $$$      -$$$$$$$$$$$$$$$$$$$$        
+             $$$$$   -$$$$-  -$$$-        -$$$      
+            $$$-$$$  $$$                    $$-     
+           $$$- -$$$  $$$$--              -$$$-     
+          $$$    -$$$  -$$$$$$$  -$$$$$$$$$$ -      
+         $$$      -$$$      -$$$$$$$    $$$         
+        $$$   -$$$$$$$         -$$$$     $$$        
+       $$$        -$$$$$$-    -$$$$$      -$$$      
+      $$$             -$$$$$$$$- -$$        $$$-   </pre>
+                            <div class="kernel-banner-line">ASR RTOS v0.1.0 - ASR_Computing - Noah Forkenbrock!</div>
+<pre class="kernel-log"><span class="ts">00:00:00.000</span> : <span class="sys">sys</span> : init task: idle_task
+<span class="ts">00:00:00.000</span> : <span class="sys">sys</span> : init task: CPU_Mon
+<span class="ts">00:00:00.000</span> : <span class="sys">sys</span> : init task: Tsk_HiWtr
+<span class="ts">00:00:00.000</span> : <span class="sys">sys</span> : init task: Receiver_task
+<span class="ts">00:00:00.000</span> : <span class="sys">sys</span> : SD card initialized
+<span class="ts">00:00:00.000</span> : <span class="sys">sys</span> : Starting ASR RTOS scheduler...
+<span class="ts">00:00:00.001</span> : <span class="task">idle_task</span> : New HighWater: 6%
+<span class="ts">00:00:00.001</span> : <span class="task">CPU_Mon</span> : New HighWater: 57%
+<span class="ts">00:00:00.001</span> : <span class="task">Tsk_HiWtr</span> : New HighWater: 30%
+<span class="ts">00:00:00.001</span> : <span class="sys">sys</span> : New File Handle: 0x0
+<span class="ts">00:00:00.002</span> : <span class="task">Receiver_task</span> : New HighWater: 29%
+<span class="ts">00:00:00.005</span> : <span class="sys">sys</span> : Closing File Handle: 0x0
+<span class="elf">.elf found!</span>
+                        </div>
+                        <div class="kernel-status-footer">
+                            <span>/dev/ttyACM1 115200-8-N-1</span>
+                            <span>DTR RTS CTS CD DSR RI</span>
+                        </div>
+                    </div>
+
+                    <table class="board-table">
+                        <thead>
+                            <tr>
+                                <th>Board</th>
+                                <th>MCU / Core</th>
+                                <th>Dynamic Execution RAM</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Teensy 4.1 / 4.0</strong></td>
+                                <td>i.MX RT1062 (Cortex-M7)</td>
+                                <td>RAM2 / Heap (MPU + I/D Cache Flush)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Raspberry Pi Pico 2</strong></td>
+                                <td>RP2350 (Cortex-M33)</td>
+                                <td>Contiguous SRAM (<code>0x20000000</code>)</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Raspberry Pi Pico</strong></td>
+                                <td>RP2040 (Cortex-M0+)</td>
+                                <td>Contiguous SRAM (<code>0x20000000</code>)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="rtos-subsystems">
+                <div class="sub-card">
+                    <span class="sub-card-tag">src/kernel/dynamic_tasks.cpp + sdk/</span>
+                    <h3>Dynamic ELF/BIN Loader &amp; C SDK</h3>
+                    <ul>
+                        <li>Modular headers (<code>asr_os.h</code>, <code>asr_gpio.h</code>, <code>asr_uart.h</code>, <code>asr_sync.h</code>) communicate strictly via 73 ARM <code>SVC</code> syscalls.</li>
+                        <li>Makefile pipeline generates relocatable <code>.elf</code>, flat <code>.bin</code>, assembly listings (<code>.S</code>), and <code>xxd</code> C++ arrays for RAM execution.</li>
+                        <li>Supports position-independent <code>-fPIC</code> (M7) and <code>-fPIE</code> (M0+/M33) builds.</li>
+                    </ul>
+                </div>
+
+                <div class="sub-card">
+                    <span class="sub-card-tag">src/kernel/RTOS.cpp + syscalls.h</span>
+                    <h3>Multi-Mode Scheduler &amp; Sync Primitives</h3>
+                    <ul>
+                        <li>Switchable in <code>Config.h</code> between <strong>Fixed-Priority Preemptive</strong> (with hog watchdog &amp; starvation boost), <strong>Round-Robin</strong> (<code>TIME_SLICE_MS</code>), and <strong>Cooperative</strong> modes.</li>
+                        <li>Non-recursive <strong>Mutexes</strong> with ownership hand-off on task exit, <strong>Binary/Counting Semaphores</strong> with per-waiter timeouts, and <strong>Event Groups</strong> (<code>ANY</code>/<code>ALL</code> bit matching).</li>
+                    </ul>
+                </div>
+
+                <div class="sub-card">
+                    <span class="sub-card-tag">alloc.cpp + Exceptions.cpp</span>
+                    <h3>Canary Heap, Reaper &amp; Fault Dumps</h3>
+                    <ul>
+                        <li>128-byte page allocator with <code>0xBEEFC0DE</code> canary corruption checks and split-bank SRAM telemetry (ITCM/DTCM/OCRAM2).</li>
+                        <li>Automated <strong>Task Resource Reaper</strong> frees leaked heap blocks, stacks, mutexes, and open SD handles when a task returns or is killed.</li>
+                        <li>Catches <code>HardFault</code>, <code>MemManage</code>, <code>BusFault</code>, and <code>UsageFault</code>—dumping CPU + <code>CFSR/HFSR/MMFAR/BFAR</code> registers over UART.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="lineage" class="os-lineage">
+        <div class="lineage-header">
+            <h2>ASR Operating System Lineage: ASR1.0 &rarr; ASR5</h2>
+            <p>
+                Every ASR operating system prior to ASR-RTOS featured a full graphical desktop environment—starting
+                with VGA output on emulated microcontroller CPUs before moving to native AArch32 execution.
+            </p>
+        </div>
+
+        <div class="lineage-grid">
+            <article class="lineage-card">
+                <div class="lineage-top-row">
+                    <span class="lineage-ver">ASR 1.0</span>
+                    <span class="status-pill status-archived">Archived</span>
+                </div>
+                <h3>Emulated CPU &amp; VGA GUI</h3>
+                <div class="lineage-hw">ESP32 &bull; Emulated ISA &bull; VGA</div>
+                <p>
+                    Initial proof-of-concept building a software-defined CPU, execution environment, and basic
+                    VGA desktop interface running on an ESP32 microcontroller.
+                </p>
+            </article>
+
+            <article class="lineage-card">
+                <div class="lineage-top-row">
+                    <span class="lineage-ver">ASR 2.0</span>
+                    <span class="status-pill status-archived">Archived</span>
+                </div>
+                <h3>PSRAM &amp; VGA Desktop</h3>
+                <div class="lineage-hw">Teensy 4.1 + PSRAM &bull; VGA</div>
+                <p>
+                    Ported the emulated computer and VGA desktop environment to a 600 MHz Teensy 4.1
+                    with external PSRAM to expand memory for multitasking and GUI buffers.
+                </p>
+            </article>
+
+            <article class="lineage-card">
+                <div class="lineage-top-row">
+                    <span class="lineage-ver">ASR 3.0</span>
+                    <span class="status-pill status-archived">Archived</span>
+                </div>
+                <h3>ARMv7-Modeled ISA &amp; VGA</h3>
+                <div class="lineage-hw">Teensy 4.1 + PSRAM &bull; ARMv7 ISA</div>
+                <p>
+                    Replaced the experimental instruction set with a custom emulated CPU modeled after the
+                    ARMv7 ISA, driving a VGA desktop GUI on Teensy 4.1 hardware.
+                </p>
+            </article>
+
+            <article class="lineage-card">
+                <div class="lineage-top-row">
+                    <span class="lineage-ver">ASR 4</span>
+                    <span class="status-pill status-archived">Discontinued</span>
+                </div>
+                <h3>Native Monolithic OS &amp; GUI</h3>
+                <div class="lineage-hw">Raspberry Pi 3 / 4 &bull; Native AArch32</div>
+                <p>
+                    Native ARM OS with MMU virtual memory, SVC syscalls, FAT32, window manager, terminal,
+                    GCC toolchain, and a 72 FPS @ 1080p 2D graphics engine on Pi 4. Development concluded to focus on ASR-RTOS and ASR5.
+                </p>
+            </article>
+
+            <article class="lineage-card planned">
+                <div class="lineage-top-row">
+                    <span class="lineage-ver">ASR 5</span>
+                    <span class="status-pill status-next">Next Up</span>
+                </div>
+                <h3>Next-Gen Native OS</h3>
+                <div class="lineage-hw">Future Architecture &bull; Not Started</div>
+                <p>
+                    Planned successor to ASR4 combining lessons from native AArch32 desktop development and
+                    ASR-RTOS's modular kernel architecture. Development has not started yet.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section id="projects" class="projects-section">
+        <div class="container">
+            <div class="section-header-center">
+                <h2>Compilers, Graphics &amp; File Decoders</h2>
+                <p>
+                    Standalone C++ projects built without game engines or third-party parsing libraries,
+                    labeled by the tools and techniques used in each codebase.
+                </p>
+            </div>
+
+            <div class="cards-grid">
+                <article class="project-card">
+                    <div class="card-media">
+                        <code>Lexer.cpp &rarr; Parser.cpp &rarr; Interpreter.cpp<br>Recursive-Descent &bull; Tree-Walking AST</code>
+                    </div>
+                    <div class="card-wave-strip"></div>
+                    <h3>Custom Programming Language</h3>
+                    <div class="skill-tags">
+                        <span class="tag">C++17</span>
+                        <span class="tag">Hand-Written Lexer</span>
+                        <span class="tag">Recursive-Descent Parser</span>
+                        <span class="tag">AST</span>
+                    </div>
+                    <p>
+                        A Python-inspired interpreted language written in C++17 with zero third-party parser generators,
+                        implementing lexical analysis, recursive-descent parsing, and AST execution.
+                    </p>
+                    <ul class="project-bullets">
+                        <li>Supports integers, booleans, strings, <code>if/else</code>, <code>while</code>, <code>break/continue</code>, and functions with local scopes.</li>
+                        <li>Includes 15 built-in math, string, type-conversion, and console I/O functions plus component debug flags in <code>config.h</code>.</li>
+                    </ul>
+                    <a href="https://github.com/asr-forkenbrock/custom-cpp-interpreter" target="_blank" class="btn-solid">View Code</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-media">
+                        <code>OpenGL 3.3+ Core &bull; GLSL Shaders &bull; Binary STL<br>Pitch/Roll/Yaw Physics &bull; 6&times;8 Bitmap HUD</code>
+                    </div>
+                    <div class="card-wave-strip"></div>
+                    <h3>C++ / OpenGL Flight Simulator</h3>
+                    <div class="skill-tags">
+                        <span class="tag">C++11</span>
+                        <span class="tag">OpenGL 3.3+</span>
+                        <span class="tag">GLEW / GLFW3 / GLM</span>
+                        <span class="tag">GLSL</span>
+                        <span class="tag">Binary STL</span>
+                    </div>
+                    <p>
+                        Real-time 3D flight simulation engine using hardware-accelerated OpenGL 3.3+, custom vertex/fragment
+                        shaders, and binary STL aircraft parsing (A350, 747).
+                    </p>
+                    <ul class="project-bullets">
+                        <li>Implements Pitch/Roll/Yaw flight mechanics, rule-based autopilot, multi-camera views, and rigid fragment crash physics.</li>
+                        <li>Includes a custom <code>6&times;8</code> bitmap font 2D batch renderer and mipmapped infinite terrain tiling.</li>
+                    </ul>
+                    <a href="https://github.com/asr-forkenbrock/OpenGL-Flight-Simulator" target="_blank" class="btn-solid">View Code</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-media">
+                        <code>CPU 3D Pipeline &bull; Euler Matrix Rotations<br>Pointer QuickSort Depth Buffer &bull; Live FPS</code>
+                    </div>
+                    <div class="card-wave-strip"></div>
+                    <h3>CPU STL Rasterizer &amp; Renderer</h3>
+                    <div class="skill-tags">
+                        <span class="tag">C++</span>
+                        <span class="tag">SFML</span>
+                        <span class="tag">3D Projection Math</span>
+                        <span class="tag">Painter's Algorithm</span>
+                        <span class="tag">QuickSort</span>
+                    </div>
+                    <p>
+                        Software 3D mesh viewer that parses ASCII <code>.stl</code> facets and normals, computes Euler
+                        rotations on the CPU, and projects triangles onto a 2D viewport.
+                    </p>
+                    <ul class="project-bullets">
+                        <li>Sorts polygon faces by average Z-depth via a custom pointer-based QuickSort (Painter's Algorithm).</li>
+                        <li>Interactive mouse/keyboard 3-axis rotation, wheel zoom, and real-time Euler angle and FPS overlay.</li>
+                    </ul>
+                    <a href="https://github.com/asr-forkenbrock/STL-Rasterizer" target="_blank" class="btn-solid">View Code</a>
+                </article>
+
+                <article class="project-card">
+                    <div class="card-media">
+                        <code>GIF87a / GIF89a Byte-Stream Parser<br>Variable-Width LZW Bitstream Unpacker</code>
+                    </div>
+                    <div class="card-wave-strip"></div>
+                    <h3>C++ LZW GIF Decoder &amp; Player</h3>
+                    <div class="skill-tags">
+                        <span class="tag">C++</span>
+                        <span class="tag">LZW Compression</span>
+                        <span class="tag">Bitwise Manipulation</span>
+                        <span class="tag">GIF89a Spec</span>
+                        <span class="tag">SFML</span>
+                    </div>
+                    <p>
+                        Standalone GIF87a/GIF89a byte-stream decoder written without image frameworks, unpacking raw
+                        Lempel-Ziv-Welch bitstreams directly from file streams.
+                    </p>
+                    <ul class="project-bullets">
+                        <li>Handles dynamic LZW code-width increases, Global Color Table (GCT) palette mapping, and per-frame transparency.</li>
+                        <li>Parses Graphic Control Extensions (GCE) to synchronize multi-frame animation delays in SFML.</li>
+                    </ul>
+                    <a href="https://github.com/asr-forkenbrock/lzw-gif-player" target="_blank" class="btn-solid">View Code</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about-split">
+        <div class="about-grid">
+            <div class="about-copy">
+                <h2>About Noah Forkenbrock &amp; ASR Computing</h2>
+                <p>
+                    My interest in computing started on the hardware side—wiring up discrete integrated circuits
+                    and logic components on breadboards in <strong>2016</strong> to see how electrical signals turn
+                    into state and logic. In <strong>late 2017</strong>, I picked up my first <strong>Arduino</strong>
+                    to learn programming, bridging physical circuits with C/C++ code running directly on a microcontroller.
+                </p>
+                <p>
+                    <strong>ASR</strong> officially began in <strong>2023</strong> when I founded it in my dorm room at the
+                    <strong>University of Cincinnati</strong> as I finally set out to build my own operating system.
+                    My three best friends were hugely supportive from the start,
+                    and in return I named <strong>ASR</strong> after their first initials.
+                </p>
+
+                <div class="origin-steps">
+                    <div class="origin-step">
+                        <span class="origin-year">2016 // Hardware Foundations</span>
+                        <strong>Breadboard ICs &amp; Discrete Electronics</strong>
+                        <span>Started experimenting with breadboard circuits, integrated circuits, and digital logic before writing software.</span>
+                    </div>
+                    <div class="origin-step">
+                        <span class="origin-year">Late 2017 // First Code on Silicon</span>
+                        <strong>First Arduino &amp; Learning C/C++</strong>
+                        <span>Got my first Arduino board to learn programming—controlling hardware pins, timers, and peripherals directly in C/C++.</span>
+                    </div>
+                    <div class="origin-step">
+                        <span class="origin-year">2023 – Present // ASR Founded at UC</span>
+                        <strong>Named After Alyssa, Shaq &amp; Reese</strong>
+                        <span>Founded ASR in my University of Cincinnati dorm to build custom OSes (ASR1.0–ASR4), progressing to ASR-RTOS, compilers, and 3D engines.</span>
+                    </div>
+                </div>
+
+                <p>
+                    Sharing devlogs and hardware tests from the ASR operating systems under
+                    <strong>@asr_computing</strong> reached over 3.2 million combined views across TikTok and Instagram:
+                </p>
+
+                <div class="impact-strip">
+                    <a href="https://www.tiktok.com/@asr_computing" target="_blank" class="impact-box">
+                        <div class="impact-platform">TikTok // @asr_computing &rarr;</div>
+                        <div class="impact-num">2.4M+ Views</div>
+                        <div class="impact-label">900K+ accounts reached &bull; 8,600 peak followers (2 yrs)</div>
+                    </a>
+                    <a href="https://www.instagram.com/asr_computing/" target="_blank" class="impact-box">
+                        <div class="impact-platform">Instagram // @asr_computing &rarr;</div>
+                        <div class="impact-num">800K+ Views</div>
+                        <div class="impact-label">4,100 peak followers in 6 months</div>
+                    </a>
+                </div>
+
+                <div class="social-links-row">
+                    <a href="https://github.com/asr-forkenbrock" target="_blank" class="btn-solid">GitHub</a>
+                    <a href="https://www.tiktok.com/@asr_computing" target="_blank" class="btn-solid">TikTok</a>
+                    <a href="https://www.instagram.com/asr_computing/" target="_blank" class="btn-solid">Instagram</a>
+                </div>
+            </div>
+
+            <div class="about-repo-panel">
+                <h3>Open-Source Repositories // asr-forkenbrock</h3>
+                <ul class="repo-list">
+                    <li>
+                        <a href="https://github.com/asr-forkenbrock/ASR-RTOS" target="_blank">
+                            <span class="repo-name">ASR-RTOS</span>
+                            <span class="repo-tools">C/C++ &bull; Cortex-M Kernel &bull; ELF Loader &bull; SDK</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/asr-forkenbrock/custom-cpp-interpreter" target="_blank">
+                            <span class="repo-name">custom-cpp-interpreter</span>
+                            <span class="repo-tools">C++17 &bull; Lexer &bull; Recursive Parser &bull; AST</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/asr-forkenbrock/OpenGL-Flight-Simulator" target="_blank">
+                            <span class="repo-name">OpenGL-Flight-Simulator</span>
+                            <span class="repo-tools">C++ &bull; OpenGL 3.3 &bull; 6-DOF Physics &bull; STL</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/asr-forkenbrock/STL-Rasterizer" target="_blank">
+                            <span class="repo-name">STL-Rasterizer</span>
+                            <span class="repo-tools">C++ &bull; Software Rendering &bull; Painter's Sort</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/asr-forkenbrock/lzw-gif-player" target="_blank">
+                            <span class="repo-name">lzw-gif-player</span>
+                            <span class="repo-tools">C++ &bull; LZW Bitstream Decoder &bull; GIF89a</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="https://github.com/asr-forkenbrock/Data-Structures" target="_blank">
+                            <span class="repo-name">Data-Structures</span>
+                            <span class="repo-tools">C++ &bull; Trees &bull; Graphs &bull; Hash Tables</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills-band">
+        <div class="skills-band-inner">
+            <h2>Engineering Stack &amp; Core Domains</h2>
+            <div class="skills-columns">
+                <div class="skill-group">
+                    <h3>Languages &amp; ISAs</h3>
+                    <p>C &bull; C++17 &bull; ARM Thumb / AArch32 &bull; GLSL &bull; GNU Make &bull; Linker Scripts (.ld)</p>
+                </div>
+                <div class="skill-group">
+                    <h3>OS &amp; Embedded Systems</h3>
+                    <p>Preemptive Kernels &bull; ELF/GOT Relocation &bull; SVC Syscalls &bull; MPU &amp; Fault Dumps &bull; Teensy / RP2350 / RPi</p>
+                </div>
+                <div class="skill-group">
+                    <h3>Graphics &amp; Runtimes</h3>
+                    <p>OpenGL 3.3 &bull; VGA &amp; 2D Framebuffers &bull; Software Rasterization &bull; AST Interpreters &bull; LZW Codecs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="social">
+        <div>&copy; 2026 ASR Computing &mdash; Noah Forkenbrock</div>
+        <div>
+            <a href="https://github.com/asr-forkenbrock" target="_blank">GitHub</a>
+            <a href="https://www.tiktok.com/@asr_computing" target="_blank">TikTok (@asr_computing)</a>
+            <a href="https://www.instagram.com/asr_computing/" target="_blank">Instagram (@asr_computing)</a>
+        </div>
+    </footer>
 </body>
 </html>
